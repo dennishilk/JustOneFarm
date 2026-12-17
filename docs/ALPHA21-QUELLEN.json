@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "auctionator_version": "359",
+  "curseforge_file_id": 10115300,
+  "auctionator_url": "https://www.curseforge.com/wow/addons/auctionator/files/10115300",
+  "auctionator_download": "https://edge.forgecdn.net/files/10115/300/Auctionator-359.zip",
+  "forever_api_url": "https://raw.githubusercontent.com/Gethe/wow-ui-source/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/AuctionHouseDocumentation.lua",
+  "inspected_artifacts": [
+    {
+      "name": "AuctionHouse-forever.lua",
+      "bytes": 43476,
+      "sha256": "d970632b8175ef98c07cd7876debdef2a29ca023a32063787f7796795cea2372"
+    },
+    {
+      "name": "Auctionator-359.zip",
+      "bytes": 833393,
+      "sha256": "a423e99ef0620ecaafa543b3edd26d885220f3a7217992c5bf2256121c76a2b8"
+    }
+  ],
+  "redistributed_foreign_source": false
+}

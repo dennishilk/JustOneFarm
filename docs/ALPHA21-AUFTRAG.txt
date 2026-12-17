@@ -1,0 +1,450 @@
+# Just One Farm – Alpha 2.1 – Auction House Scanner Hotfix
+
+## 1. Auftrag und Ziel
+
+Entwickle auf Basis der bestehenden **Just One Farm 1.0.0-alpha.2** einen gezielten Hotfix:
+
+**Version: 1.0.0-alpha.2.1**
+
+Das Hauptziel ist ein tatsächlich funktionierender, eigenständiger Auktionshaus-Scanner für World of Warcraft Forever.
+
+Der Entwickler möchte unmittelbar nach diesem Hotfix einen einstündigen Solo-Farmbenchmark in der Feste Krol'Dok durchführen und diesen mit OBS für YouTube aufzeichnen.
+
+Bitte konzentriere dich deshalb auf die Fehlerbehebung des AH-Scanners. Keine umfangreiche Alpha-3-Entwicklung und keine unnötigen Änderungen an bereits funktionierenden Komponenten.
+
+## 2. Ausdrückliches positives Feedback des Entwicklers
+
+Die Alpha 2 wurde inzwischen im echten Forever-Client installiert und optisch sowie in Teilen funktional getestet.
+
+Dennis ist mit der Umsetzung außerordentlich zufrieden. Besonders gelobt wurden:
+
+- Gesamte optische Gestaltung und Farbgebung.
+- Goldener Minimap-Münzbutton.
+- Rechtsklick-Kontextmenü des Minimap-Buttons.
+- Kompaktes Live-Widget mit seinen Standardeinstellungen.
+- Haltbarkeitsanzeigen für Gesamtausrüstung, Haupthand und Nebenhand/Schild.
+- Native Checkboxen und Einstellungsmöglichkeiten.
+- Farmziel-Dialog mit Zeit-Presets.
+- Automatische Markt-Vorauswahl.
+- Manuelle Marktauswahl.
+- Deutsche und englische Lokalisierung.
+- Separater Scanbutton direkt oberhalb des Blizzard-Auktionshauses.
+- Mouseover-Beschreibung des Scanbuttons.
+- Sichtbar laufende Scanzeit.
+
+**Großes Lob für diese Umsetzung! Die Oberfläche gefällt dem Entwickler inzwischen sehr gut. Bitte diese Komponenten unverändert erhalten und nicht durch einen erneuten Designumbau gefährden.**
+
+## 3. Tatsächliche Testumgebung
+
+- Spiel: World of Warcraft Forever
+- Client: 1.60.1
+- Build: 71346
+- Interface: 16001
+- Region: EU
+- Regelwerk: Normal PvE
+- Markt: EU-Normal-PvE
+- Sprache: Deutsch
+- Betriebssystem: Arch Linux
+- Ausführung: Wine/Lutris
+- Auflösung: 3440 × 1440
+- Charakter: Level 55, Untoter Schutzpaladin
+- Test-Auktionshaus: Unterstadt
+
+Für den eigenständigen Scannertest wurden andere Preisaddons deaktiviert.
+
+**Wichtige neue Information: Auctionator funktioniert nach Aussage des Entwicklers auf exakt diesem Spielclient. Er verwendet Auctionator normalerweise selbst und kann dort erfolgreich das Auktionshaus scannen.**
+
+Damit steht eine praktisch funktionierende technische Referenz zur Verfügung.
+
+## 4. Beobachteter Fehler
+
+Der eigene Just-One-Farm-Scanner lässt sich über den neuen AH-Button starten.
+
+Der Markt ist korrekt konfiguriert. Die verstrichene Zeit wird sichtbar aktualisiert.
+
+Allerdings:
+
+- Keine Angebote werden empfangen.
+- Keine Angebote werden bewertet.
+- Keine Varianten werden erfasst.
+- Nach ungefähr 45 Sekunden endet der Scan mit einer Zeitüberschreitung.
+- Die lokale Wiederholungssperre von 15 Minuten greift.
+- Ein erfolgreicher Preisbestand entsteht nicht.
+
+Die Alpha 2 hat die Oberfläche und Fehlerbehandlung verbessert, aber den eigentlichen Scanfehler bisher nicht behoben.
+
+Die konkrete Ursache ist noch unbekannt. Bitte keine unbelegte Ursache als erwiesen darstellen.
+
+## 5. Relevante Originaldiagnose
+
+Der folgende Auszug stammt aus dem tatsächlichen Alpha-2-Clienttest:
+
+```text
+Just One Farm 1.0.0-alpha.2
+client=1.60.1
+build=71346
+interface=16001
+schema=2
+
+inCombat=false
+history=0
+
+issecretvalue=PRESENT
+canaccessvalue=PRESENT
+canaccesstable=PRESENT
+
+C_AuctionHouse.ReplicateItems=PRESENT
+C_Item.GetItemInfo=PRESENT
+C_Container.GetContainerItemInfo=PRESENT
+C_Timer.After=PRESENT
+C_AddOns.GetAddOnMetadata=PRESENT
+GetCurrentRegion=PRESENT
+hooksecurefunc=PRESENT
+
+GetItemInfo=MISSING
+GetItemStats=MISSING
+GetSpecialization=MISSING
+
+Auctionator.API.v1.GetAuctionPriceByItemLink=MISSING
+TSM_API.GetCustomPriceValue=MISSING
+AucAdvanced.API.GetMarketValue=MISSING
+Auctioneer.Statistics=MISSING
+
+module.marketConfirmed=true
+module.scanner=true
+module.scanButton=true
+
+event.AUCTION_HOUSE_SHOW
+event.AUCTION_HOUSE_CLOSED
+event.REPLICATE_ITEM_LIST_UPDATE
+event.GET_ITEM_INFO_RECEIVED
+
+price.market=EU-Normal-PvE
+price.lastAttempt=1796921889
+price.lastSuccess=NONE
+
+diagnostics.scanner.requests=1
+
+scan.status=scanCooldown
+scan.reason=local_request_spacing
+scan.duration=0
+```
+
+Die fehlenden Fremdaddon-APIs sind in diesem Test erwartungsgemäß, da die anderen Addons deaktiviert wurden.
+
+Die Existenz von `C_AuctionHouse.ReplicateItems` und die Registrierung von `REPLICATE_ITEM_LIST_UPDATE` beweisen nicht, dass die Schnittstelle tatsächlich nutzbare Daten liefert oder ein entsprechendes Serverevent ausgelöst wurde.
+
+Ein weiteres Problem: Der erneute Scanversuch während der lokalen Sperrfrist hat offenbar die zugängliche Diagnose des vorherigen Timeouts überschrieben.
+
+## 6. Priorität P0 – Technische Recherche zu Auctionator und Forever
+
+Untersuche gründlich die aktuell funktionierende Forever-Version von Auctionator.
+
+Referenz:
+
+https://www.curseforge.com/wow/addons/auctionator
+
+Ermittle die tatsächlich für Forever ausgelieferte Version und untersuche die dazugehörige Implementierung. Verlasse dich nicht ausschließlich auf alte Classic-, Retail- oder 3.3.5-Forks.
+
+Beantworte insbesondere:
+
+- Welche AH-API verwendet Auctionator in Forever?
+- Verwendet es `ReplicateItems`, Browse Queries oder einen anderen unterstützten Mechanismus?
+- Existieren Unterschiede zwischen vollständigem Scan und normalen Suchabfragen?
+- Welche Events signalisieren empfangene Angebote?
+- Wie werden asynchrone Iteminformationen behandelt?
+- Wie werden stapelbare Handelswaren und individuelle Ausrüstungsgegenstände verarbeitet?
+- Wie werden Throttling, Serverbereitschaft und Scanabschluss erkannt?
+- Existieren bekannte Einschränkungen der Forever-Replikationsschnittstelle?
+- Welche Unterschiede bestehen zur aktuellen Just-One-Farm-Implementierung?
+
+Ziehe bei Bedarf weitere tatsächlich Forever-kompatible Addons, öffentliche API-Dokumentationen und aktuelle Client-API-Dumps hinzu.
+
+**Auctionator dient als technische Referenz, nicht als Quelle zum unzulässigen Kopieren fremden Codes.**
+
+Entwickle eine eigene MIT-kompatible Implementierung. Keine Übernahme geschützter Quelltexte, Datenbanken oder Assets. Dokumentiere Quellen, Versionen, Lizenzgrenzen und die daraus gewonnenen technischen Erkenntnisse.
+
+Falls die exakte Forever-Implementierung nicht zugänglich ist, dokumentiere diese Einschränkung ausdrücklich und verwende ausschließlich belegbare Schnittstellen.
+
+## 7. Priorität P0 – Eigenständigen Scanner reparieren
+
+Just One Farm soll weiterhin ohne weitere Addons vollständig nutzbar sein.
+
+Untersuche den bestehenden Scanner einschließlich seiner Initialisierung, API-Aufrufe, Eventregistrierung, Zustandsmaschine, Timeouts und Marktzuordnung.
+
+Prüfe insbesondere:
+
+- Tatsächliche Ausführung des Scanrequests.
+- Zustand des Auktionshauses beim Request.
+- API-Rückgabewerte und Fehler.
+- Serverbereitschaft und Throttling.
+- Empfang der erwarteten Events.
+- Verarbeitung leerer oder verzögerter Antworten.
+- ItemKey-, ItemID- und ItemLink-Verarbeitung.
+- Unvollständige Iteminformationen.
+- Handelswaren und individuelle Gegenstandsvarianten.
+- Erkennung eines tatsächlich abgeschlossenen Scans.
+
+Sollte `ReplicateItems` in Forever nicht zuverlässig nutzbar sein, implementiere eine nachweislich unterstützte alternative Scanmethode, sofern eine solche existiert.
+
+Dabei gelten zwingend:
+
+- Keine Umgehung von Blizzard-Beschränkungen.
+- Kein aggressives Request-Spamming.
+- Keine künstliche Aufhebung serverseitiger Sperren.
+- Keine automatischen Kauf-, Verkaufs- oder Handelsaktionen.
+- Manuell initiierter Scan.
+- Begrenzte lokale Verarbeitung in kleinen Arbeitspaketen.
+- Sauberer Abbruch beim Schließen des Auktionshauses.
+- Vorhandene gültige Preise bei Fehlern erhalten.
+- Keine Übernahme unvollständiger Daten als angeblich vollständiger Marktbestand.
+- Keine erfundenen Marktpreise.
+
+Ein längerer Timeout allein ist keine ausreichende Fehlerbehebung.
+
+Falls keine vollständige eigenständige Scanmethode verifiziert werden kann, liefere eine transparente technische Diagnose und einen entsprechend gekennzeichneten Zwischenstand statt einer vorgetäuschten Lösung.
+
+## 8. Priorität P1 – Optionaler Auctionator-Preisprovider
+
+Die eigenständige Nutzung bleibt das Hauptziel.
+
+Zusätzlich soll Just One Farm mit einer bereits vorhandenen Auctionator-Installation zusammenarbeiten können.
+
+Der bestehende optionale Auctionator-Adapter ist auf seine tatsächliche Forever-Kompatibilität zu überprüfen.
+
+Gewünschtes Verhalten:
+
+- Auctionator installiert und aktiv: vorhandene Preisdaten können optional verwendet werden.
+- Auctionator nicht installiert: Just One Farm arbeitet eigenständig weiter.
+- Keine Pflichtabhängigkeit.
+- Keine ungefragten zusätzlichen AH-Scans.
+- Keine direkte Manipulation fremder SavedVariables.
+- Nutzung ausschließlich geeigneter öffentlicher Schnittstellen.
+- Preisquelle nachvollziehbar anzeigen.
+- Alter der Preisdaten anzeigen, sofern verfügbar.
+- Unbekanntes Preisalter ausdrücklich als unbekannt kennzeichnen.
+- Bestehende Providerreihenfolge und manuelle Preisangaben respektieren.
+
+Ziel ist, dass Spieler, die bereits Auctionator nutzen, nicht zwingend einen zweiten vollständigen AH-Scan durchführen müssen.
+
+## 9. Priorität P1 – Verbesserte Scannerdiagnose
+
+Die Diagnose des letzten tatsächlichen Scans muss erhalten bleiben.
+
+Eine erneute Betätigung während der lokalen Sperrfrist darf die vorherige Diagnose nicht überschreiben.
+
+Trenne mindestens:
+
+- Aktuellen Scannerzustand.
+- Letzten tatsächlichen Scanversuch.
+- Letztes erfolgreiches Ergebnis.
+- Letzten fehlgeschlagenen Versuch.
+- Lokale und serverseitige Sperrinformationen.
+
+Erfasse, sofern technisch verfügbar:
+
+- Verwendete Scanmethode.
+- Start- und Abschlusszeit.
+- Tatsächliche Laufzeit.
+- Ausgeführte Requests.
+- Empfangene relevante Events.
+- Zeit bis zur ersten Serverantwort.
+- Empfangene Angebotsanzahl.
+- Verarbeitete Angebotsanzahl.
+- Übersprungene Angebote.
+- Erfasste Gegenstandsvarianten.
+- Fehlende Iteminformationen.
+- API-Fehlerkategorien.
+- Timeout-Grund.
+- Serverbereitschaft und Throttling.
+- Erfolg, Teilergebnis, Fehler oder Benutzerabbruch.
+
+Beispiel für die gewünschte diagnostische Trennung:
+
+```text
+scan.current.status=COOLDOWN
+scan.current.cooldownRemaining=842
+
+scan.lastAttempt.method=ACTUAL_METHOD
+scan.lastAttempt.result=TIMEOUT
+scan.lastAttempt.duration=45
+scan.lastAttempt.requests=1
+scan.lastAttempt.events=0
+scan.lastAttempt.receivedRows=0
+scan.lastAttempt.processedRows=0
+scan.lastAttempt.reason=NO_SERVER_RESPONSE
+
+scan.lastSuccess=NONE
+```
+
+Die Werte sind rein illustrative Beispiele. Keine solchen Ergebnisse fest codieren.
+
+Unbekannte Informationen müssen als unbekannt ausgewiesen werden.
+
+## 10. Priorität P1 – Kleine Verbesserungen der Scanneroberfläche
+
+Die vorhandene Oberfläche soll grundsätzlich unverändert bleiben.
+
+Ergänze ausschließlich sinnvolle Details:
+
+### Countdown
+
+Statt nur:
+
+„Vor erneutem Scan warten (lokal mindestens 15 Minuten).“
+
+Zusätzlich eine live aktualisierte Anzeige:
+
+„Nächster lokaler Scan in 14:32 möglich.“
+
+Kennzeichne deutlich, dass die lokale Sperre nicht automatisch die tatsächliche Serverbereitschaft garantiert.
+
+### Eindeutige Statusanzeigen
+
+Unterscheide verständlich zwischen:
+
+- Warte auf Serverantwort.
+- Angebote werden empfangen.
+- Angebote werden verarbeitet.
+- Warte auf Gegenstandsinformationen.
+- Erfolgreich abgeschlossen.
+- Unvollständiges Ergebnis.
+- Zeitüberschreitung.
+- Benutzerabbruch.
+- Lokale Wiederholungssperre.
+- Serverseitige Einschränkung.
+- API nicht verfügbar.
+
+Die beiden derzeitigen „Details“-Zeilen können eindeutigere Bezeichnungen erhalten, beispielsweise „Statusdetails“ und „Fehlerdetails“.
+
+Bitte alle neuen Texte vollständig auf Deutsch und Englisch umsetzen.
+
+## 11. Datenintegrität und Performance
+
+Bewahre unbedingt:
+
+- Schema 2.
+- Technischen Addonordner `JustOneFarm`.
+- SavedVariables `JustOneFarmDB`.
+- Slash-Befehl `/jof`.
+- Bestehende Farmhistorie.
+- Profile und Einstellungen.
+- Widgetpositionen und Minimap-Winkel.
+- Vorhandene Preisdaten.
+- Historische Preis-Snapshots.
+- Kanonische Gegenstandsschlüssel.
+- Manuelle Preise.
+- Entzauberungsbeobachtungen.
+
+Keine unnötige Datenmigration für diesen Hotfix.
+
+Der Scanner soll auch bei einem sehr großen Auktionshausbestand sparsam mit Speicher und CPU umgehen.
+
+Keine blockierenden Verarbeitungsschleifen, keine permanenten Abfragen und keine unnötig gespeicherten Angebotsrohdaten.
+
+Alle Blizzard-Secret-Value-Beschränkungen weiterhin respektieren.
+
+## 12. Automatisierte Tests
+
+Erhalte sämtliche bisherigen 322 Mocktests.
+
+Ergänze gezielte Regressionstests für:
+
+- Erfolgreiche unterstützte Scanmethode.
+- Fehlende Serverantwort.
+- Verzögerte Serverantwort.
+- Mehrere asynchrone Antworten.
+- Leere Zwischenantworten.
+- Vollständige und unvollständige Ergebnisse.
+- Fehlende Gegenstandsinformationen.
+- Stapelbare Handelswaren.
+- Individuelle Ausrüstungsvarianten.
+- Marktwechsel während eines Scans.
+- Auktionshaus-Schließung.
+- API-Fehler.
+- Throttling.
+- Lokalen Countdown.
+- Erhaltung des letzten tatsächlichen Scanberichts während der Sperrfrist.
+- Erhaltung bisheriger Preise bei Fehlern.
+- Optionale Auctionator-Anbindung.
+- Fehlende Auctionator-Installation.
+- Weiterhin vollständige DE/EN-Lokalisierung.
+
+Führe die Tests erneut unter Lua 5.1 und Lua 5.4 aus.
+
+Teste auch das tatsächlich erzeugte Installations-ZIP.
+
+Unterscheide im Entwicklungsbericht klar zwischen:
+
+1. Dokumentierter API-Kompatibilität.
+2. Erfolgreichen automatisierten Mocktests.
+3. Beobachtungen des Entwicklers im echten Spielclient.
+4. Noch ausstehenden echten Clienttests.
+
+Mocktests allein beweisen nicht, dass der neue AH-Scanner tatsächlich im Spiel funktioniert.
+
+## 13. Abnahmekriterien für Dennis
+
+Der anschließende Praxistest soll möglichst einfach sein:
+
+1. Installations-ZIP entpacken und bisherige Addonversion ersetzen.
+2. WoW Forever starten.
+3. Andere Preisaddons deaktivieren.
+4. Auktionshaus öffnen.
+5. Just-One-Farm-Scanbutton anklicken.
+6. Scanstatus beobachten.
+7. Erfolgreiche Preisübernahme überprüfen.
+8. Mehrere Gegenstände mit dem tatsächlichen AH vergleichen.
+9. Stückpreise und Stapelpreise prüfen.
+10. `/reload` durchführen und gespeicherte Preise überprüfen.
+11. Optional Auctionator aktivieren und dessen Preisprovider testen.
+
+Bei einem weiteren Fehler muss `/jof diagnostics` die vollständige Ursache beziehungsweise den letzten beobachteten Fehlerzustand liefern, auch wenn zwischenzeitlich ein weiterer Scanversuch erfolgt ist.
+
+## 14. Nicht Bestandteil dieses Hotfixes
+
+Bitte folgende Themen für die spätere Alpha 3 zurückstellen:
+
+- Persönlich gestaltete Über-Seite mit Entwicklerfoto.
+- Erweiterte YouTube-, GitHub- und Website-Darstellung.
+- Gegnerzählung pro NPC.
+- Neue Proc-Statistiken.
+- Weitere Ausrüstungsanalysen.
+- Große UI-Überarbeitungen.
+- Neue Farmzieltypen.
+- Umfangreiche Erweiterungen der Entzauberungsdatenbank.
+
+Die bestehende Oberfläche und die bereits funktionierenden Features sollen erhalten bleiben.
+
+## 15. Auslieferung
+
+Liefere:
+
+- `JustOneFarm-1.0.0-alpha.2.1.zip` – direkt installierbares Addon.
+- Vollständiges aktualisiertes Quellcode-ZIP.
+- Aktualisierten, optisch ansprechenden HTML-Entwicklungsbericht.
+- Kurzes Changelog.
+- Dokumentierte technische Ursachenanalyse.
+- Dokumentation der untersuchten Forever-Scanmethoden.
+- Vollständige Testausgaben.
+- Kurze Anleitung für den nächsten echten AH-Test.
+
+Weiterhin ausschließlich lokal auf `main` arbeiten.
+
+Noch keine Veröffentlichung auf GitHub, CurseForge oder anderen Plattformen.
+
+MIT-Lizenz, vollständiger lesbarer Quellcode, keine Telemetrie, keine externen Dienste und keine automatisierten Spielaktionen.
+
+## Abschließende Zielsetzung
+
+Just One Farm soll ein eigenständiges, zuverlässiges und transparentes Farm-Addon werden.
+
+Die Alpha 2 hat bereits eine sehr gelungene Oberfläche. Der Entwickler ist mit der optischen Umsetzung und Bedienbarkeit ausgesprochen zufrieden.
+
+Jetzt geht es ausschließlich darum, das wirtschaftliche Fundament mit einer funktionierenden AH-Preiserfassung zu stärken.
+
+Bitte gründlich recherchieren, sauber implementieren, bestehende Funktionen erhalten und technische Grenzen ehrlich dokumentieren.
+
+**Just One Farm – Farm smarter, not harder.**
+
+Made in East Frisia, Germany.

@@ -1,0 +1,4 @@
+DeveloperAvatar.tga: Dennis Hilk (nebu)'s original user-supplied "I use Arch btw" avatar.
+Only whole-image resampling and format conversion; no generated reinterpretation, cropping or motif changes.
+Native texture: 256 x 256 pixels, RGB, uncompressed TGA. Original aspect ratio preserved.
+The original WebP and preparation notes are included under assets-source/ in the source archive.

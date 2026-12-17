@@ -1,0 +1,32 @@
+## Interface: 16001
+## Title: Just One Farm
+## Notes: Track farm runs, loot, local prices, combat, durability and disenchant estimates in WoW Forever.
+## Notes-deDE: Farmrunden, Beute, lokale Preise, Kampf, Haltbarkeit und Entzauberungsschätzungen für WoW Forever.
+## Author: Dennis Hilk (nebu)
+## Version: 1.0.2
+## SavedVariables: JustOneFarmDB
+## OptionalDeps: Auctionator, TradeSkillMaster, Auctioneer, Auc-Advanced
+## X-License: MIT
+## X-Website: https://www.dennishilk.com
+## IconTexture: Interface\AddOns\JustOneFarm\Assets\DeveloperAvatar.tga
+Core\Bootstrap.lua
+Localization\Locale.lua
+Core\Model.lua
+Core\Database.lua
+Data\Disenchant.lua
+Data\DisenchantExceptions.lua
+Modules\Prices.lua
+Modules\Scanner.lua
+Modules\Sessions.lua
+Modules\Goals.lua
+Modules\Loot.lua
+Modules\DisenchantData.lua
+Modules\Disenchant.lua
+Modules\Repairs.lua
+Modules\Durability.lua
+Modules\Combat.lua
+Modules\Export.lua
+UI\Main.lua
+UI\About.lua
+UI\Tooltip.lua
+Core\Init.lua

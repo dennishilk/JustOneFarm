@@ -1,0 +1,8 @@
+Install ZIP checked: JustOneFarm-v1.0.2.zip
+Files: 26
+Single root: JustOneFarm/
+TOC paths: all present
+CRC: passed
+No development files or screenshots
+Reproducible file metadata: fixed ZIP timestamps and permissions
+In-game testing is user-reported separately in TEST-REPORT.md

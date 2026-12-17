@@ -1,0 +1,31 @@
+Just One Farm 1.0.2 — Tooltip-Hinweise in den Entzauberungstab verschoben
+2026-12-17 · lokaler Branch main
+A = neu; M = geändert; D = entfernt
+
+M	CHANGELOG.md
+M	JustOneFarm/JustOneFarm.toc
+M	JustOneFarm/Localization/Locale.lua
+M	JustOneFarm/UI/Tooltip.lua
+M	README.de.md
+M	README.md
+M	docs/CHANGED-FILES.txt
+M	docs/CURSEFORGE-PUBLISH.md
+M	docs/CURSEFORGE.de.md
+M	docs/CURSEFORGE.en.md
+M	docs/DISENCHANT-DATA.md
+M	docs/DISENCHANT-SOURCES.md
+A	docs/HOTFIX-1.0.2.md
+M	docs/PACKAGE-CHECK.txt
+M	docs/RELEASE-NOTES.de.md
+M	docs/RELEASE-NOTES.en.md
+M	docs/TEST-REPORT.md
+M	docs/USER-GUIDE.md
+M	tests/alpha2_cases.lua
+M	tests/alpha3_cases.lua
+M	tests/install-lua51-output.txt
+M	tests/install-lua54-output.txt
+M	tests/latest-output.txt
+M	tests/lua51-output.txt
+M	tests/release1_cases.lua
+A	tests/tooltip_source_notes_cases.lua
+M	tools/build_report.py

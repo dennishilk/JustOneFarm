@@ -1,0 +1,76 @@
+name: Validate, package and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: justonefarm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua interpreters
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1 lua5.4 liblua5.4-0
+      - name: Lua 5.1 syntax
+        run: find JustOneFarm tests -type f -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+      - name: TOC, assets and privacy checks
+        run: python3 tools/check_static.py
+      - name: Lua 5.1 regression suite
+        run: lua5.1 tests/suite.lua
+      - name: Lua 5.4 regression suite
+        run: python3 tools/run_lua.py
+      - name: Documentation and repository checks
+        run: python3 tools/check_repository.py
+      - name: Build release archives
+        run: python3 tools/package.py
+      - name: Test actual install archive under both interpreters
+        run: python3 tools/check_install.py /usr/bin/lua5.1
+      - name: Upload install ZIP and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: JustOneFarm-v1.0.2
+          path: |
+            ../deliverables/JustOneFarm-v1.0.2.zip
+            ../deliverables/JustOneFarm-v1.0.2.zip.sha256
+          if-no-files-found: error
+
+  initial-release:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: JustOneFarm-v1.0.2
+          path: dist
+      - name: Publish the initial public release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v1.0.2 >/dev/null 2>&1; then
+            echo 'Release v1.0.2 already exists; leaving its tag and assets unchanged.'
+          else
+            cd dist
+            sha256sum --check JustOneFarm-v1.0.2.zip.sha256
+            gh release create v1.0.2 JustOneFarm-v1.0.2.zip JustOneFarm-v1.0.2.zip.sha256 \
+              --target "$GITHUB_SHA" \
+              --title 'Just One Farm v1.0.2 – Initial Public Release' \
+              --notes-file ../docs/RELEASE-NOTES.en.md \
+              --latest
+          fi

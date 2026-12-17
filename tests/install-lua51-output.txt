@@ -1,0 +1,545 @@
+PASS all TOC files compile
+PASS English/German key parity
+PASS money zero
+PASS money silver copper
+PASS money negative
+PASS missing money
+PASS duration hours
+PASS copper rounds
+PASS invalid copper NaN
+PASS reject secret number
+PASS reject secret table
+PASS secret field excluded
+PASS missing secret guard fails closed
+PASS missing API returns nil
+PASS API error counter only
+PASS return holes preserved
+PASS item key accepts named-color hyperlink
+PASS item variants are separate
+PASS bad item key
+PASS sale conservation
+PASS sale cannot exceed farm stock
+PASS outflow quarantines
+PASS sale resolves quarantine once
+PASS return resolves transfer
+PASS disenchant replaces original
+PASS old item DE excluded
+PASS repair replaces estimate
+PASS guild repair no personal charge
+PASS net subtracts all expenses
+PASS AH cut integer copper
+PASS vendor preferred when higher
+PASS missing price not zero knowledge
+PASS zero vendor known
+PASS stale prices counted
+PASS zero duration no fake rate
+PASS rate calculation
+PASS realized excludes unsold stock
+PASS bounded ledger keeps totals
+PASS segment repeated event idempotent
+PASS segment revised not appended
+PASS segment aggregation and removal
+PASS new DB schema
+PASS legacy DB preserved
+PASS future schema unchanged
+PASS identity missing disables record
+PASS manual price uses exact key
+PASS market isolation
+PASS price timestamp stale
+PASS provider errors fall back
+PASS provider source retained
+PASS robust statistics even median
+PASS trimmed reference resists outlier
+PASS localized format pattern
+PASS localized positional format
+PASS money parsing components
+PASS self loot only
+PASS self loot quantity
+PASS bank movement never new loot
+PASS crafted item excluded
+PASS raw independent wallet difference
+PASS quest money never raw
+PASS pause excludes elapsed time
+PASS resume excludes pause
+PASS reset autosaves prior
+PASS discard reset explicit
+PASS reset protection
+PASS save upserts
+PASS historical price immutable
+PASS logout preserves elapsed as paused
+PASS login pause no offline time
+PASS history bounded count
+PASS history bounded age
+PASS profile deep copy
+PASS settings export import
+PASS settings invalid atomic
+PASS settings cannot execute code
+PASS export anonymity
+PASS markdown status and caveats
+PASS CSV formula guard
+PASS diagnostic omits character name
+PASS disabled optional modules unregister
+PASS resource secret skipped
+PASS DE expected value joint outcomes
+PASS DE missing material price unknown
+PASS DE sample Wilson interval
+PASS UI all visible tabs smoke
+PASS UI frame pools bounded
+PASS slash sale integer accounting
+PASS slash price invalid rejects
+PASS DE arm requires source in bags
+PASS DE armed source conversion
+PASS DE old source material exclusion
+PASS DE no successful cast rejected
+PASS run reset blocked by pending DE
+PASS native old fights excluded
+PASS native updates replace
+PASS combat reads not attempted while locked
+PASS fight spanning pause excluded
+PASS native secret amount rejected
+PASS native missing source is not zero
+PASS AH scan explicit opt-in
+PASS AH requires configured market
+PASS AH stack prices per unit
+PASS AH cancelled snapshot retained
+PASS AH throttle stops request
+PASS AH cooldown across reload
+PASS UI DE and history populated smoke
+PASS farm consumable has no double expense
+PASS quarantined consumed farm item
+PASS Auctioneer documented stats adapter
+PASS inventory bag reorder no outflow
+PASS inventory negative quarantines
+PASS equipping preserves held loot
+PASS secret inventory snapshot rejected
+PASS raw guild contribution excluded
+PASS crafted during loot still excluded
+PASS native mismatch not silently accepted
+PASS post reload segment key unique
+PASS random transaction conservation 300 sequences
+PASS corrupt scalar settings repaired
+PASS DE observations opt in only
+PASS DE different builds not pooled
+PASS item cap flagged
+PASS segment cap flagged
+PASS disabling scanner cancels pending scan
+PASS start stop durability evidence
+PASS login initialization smoke
+PASS alpha2: self loot after LOOT_CLOSED remains farm loot
+PASS alpha2: German silk 3 plus 5 equals exactly 8
+PASS alpha2: German single item defaults to one
+PASS alpha2: uppercase quantity marker with spaces
+PASS alpha2: lower-case quantity marker with spaces
+PASS alpha2: coloured named loot link parsed
+PASS alpha2: invalid explicit quantity never becomes zero or one
+PASS alpha2: existing cloth stack excluded from new receipts
+PASS alpha2: bag increases do not double count chat receipts
+PASS alpha2: changing only link-level retains variant identity
+PASS alpha2: item suffixes stay separate
+PASS alpha2: item bonus variants stay separate
+PASS alpha2: bag moves between loot windows do not change farm quantity
+PASS alpha2: combined item and gold loot separate
+PASS alpha2: several quick windows keep all receipts
+PASS alpha2: paused receipts ignored
+PASS alpha2: excluding a context never disguises external count
+PASS alpha2: creating during loot stays external
+PASS alpha2: async vendor cache fills without new receipt
+PASS alpha2: raw wallet purchases still not raw income
+PASS alpha2: legacy manual price lookup does not mutate key
+PASS alpha2: conflicting legacy aliases stay unknown
+PASS alpha2: own and manual provider priority editable
+PASS alpha2: vendor reference 5 copper times 20 is 100
+PASS alpha2: AH reference 335 copper times 20 is 6700
+PASS alpha2: tooltip explicitly separates unit and stack values
+PASS alpha2: tooltip unknown stack count is not assumed one
+PASS alpha2: first empty replication event waits
+PASS alpha2: later nonempty event succeeds after empty event
+PASS alpha2: empty timeout preserves previous valid prices
+PASS alpha2: missing server event has specific timeout reason
+PASS alpha2: manual cancellation has user reason
+PASS alpha2: AH close reason is distinct from user cancellation
+PASS alpha2: unavailable replication API has specific state
+PASS alpha2: native throttling blocks request
+PASS alpha2: local spacing is labelled separately
+PASS alpha2: failed call never marks successful scan
+PASS alpha2: asynchronous link data is retried locally
+PASS alpha2: unresolved rows preserve old prices after bounded retries
+PASS alpha2: scan captures market and rejects mid-scan change
+PASS alpha2: successful scan stores durable success metadata
+PASS alpha2: completed scanner releases raw offer arrays
+PASS alpha2: manual ruleset setup isolates market
+PASS alpha2: region detection does not guess ruleset
+PASS alpha2: scan API present is not success
+PASS alpha2: free farm goal never completes itself
+PASS alpha2: timed goal fires at unpaused duration
+PASS alpha2: pause excludes goal time
+PASS alpha2: raw goal excludes AH inventory estimate
+PASS alpha2: net goal labelled estimated and costs deducted
+PASS alpha2: item quantity goal uses new receipts only
+PASS alpha2: selling target item does not erase earned progress
+PASS alpha2: pre-existing disenchant materials excluded from goal
+PASS alpha2: enemy goals disabled without kill source
+PASS alpha2: instance goal requires manual completion
+PASS alpha2: goal notification never opens main window
+PASS alpha2: goal reached in combat keeps recording
+PASS alpha2: late loot after goal remains included
+PASS alpha2: confirmed goal finish saves when requested
+PASS alpha2: finish-only goal can remain unsaved
+PASS alpha2: cannot finish while loot window is open
+PASS alpha2: explicit stop in combat waits safely
+PASS alpha2: no start-time 10 minute warning for 10 minute goal
+PASS alpha2: progress alerts emitted once per threshold
+PASS alpha2: goal overrun records final fight time
+PASS alpha2: invalid goal target rejected
+PASS alpha2: absent repair allocation is explicitly unknown
+PASS alpha2: explicitly confirmed zero repair share becomes known
+PASS alpha2: repair observation waits for matching wallet and quote
+PASS alpha2: repair assignment requires explicit confirmation once
+PASS alpha2: repair can be assigned to selected archived run
+PASS alpha2: unrelated merchant money change is not repair
+PASS alpha2: changing visual scale keeps recording
+PASS alpha2: changing measured module pauses recording
+PASS alpha2: JOF2 settings roundtrip includes positions and provider priority
+PASS alpha2: visual-only settings import does not pause
+PASS alpha2: migration preserves old history manual prices profiles and coordinates
+PASS alpha2: interrupted Alpha1 run archived without rekeying
+PASS alpha2: goal and completeness included in export
+PASS alpha2: diagnostics distinguish previous user test from current version
+PASS alpha2: final fight can finish after pause without losing segment
+PASS alpha2: delayed segment after combat is discovered on bounded retry
+PASS alpha2: transient missing segment issue clears after readable retry
+PASS alpha2: missing source in one category is not proof of missing fight
+PASS alpha2: stopped report accepts late revision only for sealed segment
+PASS alpha2: event-only updates do not double count segment
+PASS alpha2: reset preserves prior totals and namespaces new segment
+PASS alpha2: same-named spells do not merge without a base ID
+PASS alpha2: API-confirmed rank family groups totals and keeps variants
+PASS alpha2: different shield spike IDs remain separate
+PASS alpha2: user-provided Alpha1 damage rows sum to reported total
+PASS alpha2: user-provided Alpha1 healing rows sum to reported total
+PASS alpha2: UI running shows pause stop more and hides new-run shortcut
+PASS alpha2: UI paused shows resume and disables irrelevant pause
+PASS alpha2: UI stopped offers save export new-run
+PASS alpha2: widget close hides widget without stopping recording
+PASS alpha2: hiding main never stops ticker bookkeeping
+PASS alpha2: stopped widget buttons disabled
+PASS alpha2: widget hides behind opened main when configured
+PASS alpha2: only relevant tabs show search and sorting
+PASS alpha2: sort button visibly changes active sort
+PASS alpha2: UI goal dialog creates time goal without slash command
+PASS alpha2: goal dialog cannot appear in combat
+PASS alpha2: shift-link target uses exact item link
+PASS alpha2: settings sections all render in both languages
+PASS alpha2: manual repair dialog and minimap menu render
+PASS alpha2: native history selection uses checkbuttons
+PASS alpha2: current phase and goal progress persist in history
+PASS alpha2: ordinary UI changes preserve profile and history data
+PASS alpha2: explicit save works with automatic history disabled
+PASS alpha2: scanner diagnostics retain counters but not player names
+PASS alpha2: German decimal time target uses one conversion argument
+PASS alpha2: German decimal gold target becomes integer copper
+PASS alpha2: non-integer item identifier rejected
+PASS alpha2: completed-fight retries do not reread all historical segments
+PASS alpha2: custom sub-minute goal settings roundtrip
+PASS alpha2: failed scanner summary survives a module restart
+PASS alpha2: finish-without-save stays outside history at logout
+PASS supplement: thresholds include exactly 50 yellow, 25 orange, 10 orange and zero broken
+PASS supplement: minimum uses ratios rather than summed durability
+PASS supplement: broken shield produces zero red, never unknown
+PASS supplement: a shield can be the lowest item independently of armor
+PASS supplement: equipped non-durable rings do not lower the minimum
+PASS supplement: no equipment has no fabricated 100 percent
+PASS supplement: only non-durable equipment is explicitly labelled
+PASS supplement: missing durability API is unknown, never healthy
+PASS supplement: throwing durability API remains unknown
+PASS supplement: inaccessible current value is excluded before arithmetic
+PASS supplement: inaccessible maximum never becomes no-durability
+PASS supplement: inaccessible link is never coerced into tooltip text
+PASS supplement: invalid durability pairs are unavailable rather than clamped healthy
+PASS supplement: tooltip lists all equipped slots including weapon and shield
+PASS supplement: open tooltip refreshes from a durability event
+PASS supplement: event cache updates without a farm or gear snapshot module
+PASS supplement: equipment changes and world entry refresh cache
+PASS supplement: widget refreshes reuse cache without polling equipment
+PASS supplement: durability is independently visible in a minimal widget with no run
+PASS supplement: optional bar uses minimum percentage and matching colour
+PASS supplement: unknown durability hides the progress bar
+PASS supplement: disabling all durability rows unregisters only its own durability listener
+PASS supplement: repair warning works while durability row is disabled
+PASS supplement: repair warnings are off by default even for broken gear
+PASS supplement: warning bands deduplicate repeated events and rearm after repair
+PASS supplement: combat warning is one local chat line with no screen popup
+PASS supplement: unknown readings never generate false repair warnings
+PASS supplement: durability visual settings never pause an active run
+PASS supplement: all durability settings roundtrip with JOF2 and named profiles
+PASS supplement: settings and slot names exist in both complete locales
+PASS supplement: display rename preserves schema, stored data and technical identifiers
+PASS supplement: product headings and widget/minimap tooltips use the spaced name
+PASS supplement: temporarily unreadable lowest piece does not rearm the same warning
+PASS supplement: disabling the last feature also hides its open tooltip
+PASS extended: all eight widget row combinations are independent
+PASS extended: mean is unweighted per durable piece and includes broken items
+PASS extended: two-handed weapon with empty off-hand excludes that slot from average
+PASS extended: dual-wielded off-hand weapon has its own percentage
+PASS extended: empty hand never borrows the overall minimum bar or colour
+PASS extended: non-durable off-hand is distinct from empty and broken
+PASS extended: partial average is marked and ignores unreadable values
+PASS extended: a positive sub-one percentage is red rather than broken zero
+PASS extended: configured thresholds apply to hands, tooltip and overall bands
+PASS extended: threshold changes reject invalid order or non-whole values atomically
+PASS extended: invalid stored threshold tuple is repaired without schema migration
+PASS extended: JOF2 imports thresholds, row toggles and channels without pausing
+PASS extended: invalid imported threshold does not partially apply other settings
+PASS extended: named and character profiles preserve new monitoring settings
+PASS extended: exactly 25 orange, 10 orange, 9 red and 0 broken in both languages
+PASS extended: channels send only explicitly enabled local chat
+PASS extended: optional sound and subtle screen line work in combat without opening main
+PASS extended: missing sound capability does not prevent screen or chat warnings
+PASS extended: warning message explicitly identifies broken item at zero
+PASS extended: simultaneous low pieces generate one combined notification
+PASS extended: repeated events and worse stages within 15 seconds do not spam
+PASS extended: repair before delayed notification cancels obsolete warning
+PASS extended: master warning disable invalidates pending timer callbacks
+PASS extended: unreadable delayed warning waits for a new readable event
+PASS extended: a weapon swap refreshes visible value immediately and preserves farm data
+PASS extended: shield swap is logged with gear snapshot module disabled
+PASS extended: weapon swaps still log with all rows and warnings disabled
+PASS extended: two-hander replacement logs both weapon change and shield removal once
+PASS extended: duplicate equipment event or armor-only event does not invent a weapon swap
+PASS extended: paused run records equipment swaps without resuming or adding paused time
+PASS extended: no swap is added to a stopped report
+PASS extended: previous evidence uses latest durability sample before a swap
+PASS extended: secret item identity is never serialized into change report
+PASS extended: event log is bounded and keeps recording when full
+PASS extended: swap appears in DE/EN text, markdown, CSV and JSON reports
+PASS extended: change log persists through saving and reinitializing saved variables
+PASS extended: login resumes observation without fabricating an offline equipment swap
+PASS extended: dormant equipment listener does no API work without any enabled view or run
+PASS extended: invalid or secret equipment event slot does not inspect or mutate a run
+PASS extended: all new settings and visible messages are localized and settings pages render
+PASS extended: all three bars use their own values, with overall bar using minimum
+PASS extended: localized change timestamps request seconds without changing ordinary dates
+PASS extended: configured yellow threshold also triggers and rearms a local warning
+PASS alpha2.1: automatic mode selects supported browse API without replication
+PASS alpha2.1: complete browse snapshot stores native minima and an honest quote metric
+PASS alpha2.1: commodity summary minPrice is already a unit price
+PASS alpha2.1: missing server response times out and retains old prices
+PASS alpha2.1: delayed response before deadline succeeds
+PASS alpha2.1: empty intermediate response does not complete or issue extra queries
+PASS alpha2.1: multiple asynchronous browse pages are processed once with bounded requests
+PASS alpha2.1: duplicate added event during a pending page does not spam requests
+PASS alpha2.1: server completion signal is required before committing
+PASS alpha2.1: explicitly empty complete result preserves old price snapshot
+PASS alpha2.1: missing item metadata is requested once then resolved by cache event
+PASS alpha2.1: unresolved item data stays incomplete after bounded local retries
+PASS alpha2.1: item sample links preserve suffix variants separately
+PASS alpha2.1: gear without a reliable sample link is not collapsed onto base item
+PASS alpha2.1: ambiguous canonical aliases never pick an arbitrary gear level
+PASS alpha2.1: sample link for a different item ID is not used as a canonical quote
+PASS alpha2.1: market change during browse discards data without writing another market
+PASS alpha2.1: closing AH cancels pending page and future callbacks
+PASS alpha2.1: browse request API exception is recorded without private error text
+PASS alpha2.1: explicit false request return is not treated as successful execution
+PASS alpha2.1: server readiness false prevents initial request without replacing actual report
+PASS alpha2.1: page throttling waits for readiness event before one next request
+PASS alpha2.1: native browse failure retains existing prices and error event category
+PASS alpha2.1: local browse countdown decreases without a request or cache poll
+PASS alpha2.1: cooldown click preserves last actual timeout, failure and success separately
+PASS alpha2.1: busy clicks never replace the active report or send another query
+PASS alpha2.1: replication cooldown is independent from supported browse method
+PASS alpha2.1: synchronous server event is processed after the request returns
+PASS alpha2.1: synchronous event followed by rejected request cannot publish a success
+PASS alpha2.1: secret price, quantity or suffix prevents an allegedly complete snapshot
+PASS alpha2.1: restricted completion signal never becomes confirmed full
+PASS alpha2.1: unreadable result table is a diagnosed failure
+PASS alpha2.1: browse results shrinking during paging cancels mixed-query data
+PASS alpha2.1: large result set yields after 150 rows and commits statistics in chunks
+PASS alpha2.1: existing canonical prices, manual prices and historical snapshots survive browse success
+PASS alpha2.1: unknown item data can be complete as native summaries but never pretend exact variants
+PASS alpha2.1: missing browse capability is diagnosed for explicit browse method
+PASS alpha2.1: method setting imports and exports with no schema migration
+PASS alpha2.1: Auctionator public API keeps configured order, known day age and exactness
+PASS alpha2.1: missing or failing Auctionator never triggers a scan or defeats manual prices
+PASS alpha2.1: missing Auctionator age and protected exactness stay unknown or false
+PASS alpha2.1: scanner UI and all new messages render in DE and EN
+PASS alpha2.1: replication timeout survives immediate cooldown click with real remaining time
+PASS alpha2.1: many metadata events do not consume timed retry budget immediately
+PASS alpha2.1: browse result API error records a safe category and keeps old data
+PASS alpha2.1: more-results API failure is terminal without another request
+PASS alpha2.1: native bag item key can price a variant with no sample-link alias
+PASS alpha2.1: snapshot and terminal reports persist without raw offer tables
+PASS alpha2.1: unrelated search query hook cancels instead of mixing another search
+PASS alpha2.1: large price catalogs yield and retain only the correct visible top 150
+PASS alpha2.1: catalog search, sort and language changes invalidate cached presentation
+PASS alpha2.1: countdown formats mm:ss and price tab refreshes while only cooldown is active
+PASS alpha2.1: combat pause during chunked browse finalization resumes without extra queries
+PASS alpha3: release version and schema remain consistent
+PASS alpha3: fresh defaults are quiet and automatically detect prices
+PASS alpha3: old user priorities and explicit chat preference survive
+PASS alpha3: legacy character settings and profiles preserve provider order
+PASS alpha3: source mode settings roundtrip and old imports choose custom
+PASS alpha3: invalid source mode is rejected atomically
+PASS alpha3: auto prefers Auctioneer without querying AH
+PASS alpha3: auctioneer prefers Auctioneer without querying AH
+PASS alpha3: explicit manual prices override automatic addon quotes
+PASS alpha3: internal mode uses existing own data before installed addons
+PASS alpha3: manual-only mode never calls external getters
+PASS alpha3: missing Auctioneer price falls back without starting a scan
+PASS alpha3: invalid optional Auctioneer value falls back negative
+PASS alpha3: invalid optional Auctioneer value falls back infinite
+PASS alpha3: invalid optional Auctioneer value falls back NaN
+PASS alpha3: invalid optional Auctioneer value falls back secret
+PASS alpha3: invalid optional Auctioneer value falls back excessive
+PASS alpha3: provider exception falls back and records no raw error text
+PASS alpha3: provider detection is dynamic, separate from data availability
+PASS alpha3: price mode and display settings do not pause active runs
+PASS alpha3: weighted local DE table preserves joint outcomes and source
+PASS alpha3: exact variant references do not bleed into other suffixes
+PASS alpha3: local DE table export roundtrips deterministically
+PASS alpha3: local DE import rejects header atomically
+PASS alpha3: local DE import rejects build atomically
+PASS alpha3: local DE import rejects unknown build atomically
+PASS alpha3: local DE import rejects empty source atomically
+PASS alpha3: local DE import rejects blank source atomically
+PASS alpha3: local DE import rejects markup source atomically
+PASS alpha3: local DE import rejects trailing field atomically
+PASS alpha3: local DE import rejects huge item ID atomically
+PASS alpha3: local DE import rejects zero weight atomically
+PASS alpha3: local DE import rejects negative weight atomically
+PASS alpha3: local DE import rejects fractional weight atomically
+PASS alpha3: local DE import rejects huge weight atomically
+PASS alpha3: local DE import rejects zero quantity atomically
+PASS alpha3: local DE import rejects huge quantity atomically
+PASS alpha3: local DE import rejects empty outcome atomically
+PASS alpha3: local DE import rejects duplicate material atomically
+PASS alpha3: local DE import rejects source as output atomically
+PASS alpha3: local DE import rejects empty material token atomically
+PASS alpha3: local DE import rejects noncanonical output atomically
+PASS alpha3: local DE import rejects script atomically
+PASS alpha3: local DE import rejects control atomically
+PASS alpha3: import size and outcome/material bounds are enforced
+PASS alpha3: import cap preserves existing entries but allows replacement
+PASS alpha3: import blocked in combat and during pending capture
+PASS alpha3: reference from a prior build is not activated after reload
+PASS alpha3: corrupt persisted reference fails closed
+PASS alpha3: observations without build identity remain stored but are not used
+PASS alpha3: missing material price remains incomplete, complete zero remains valid
+PASS alpha3: observed current-build outcomes take precedence over local reference
+PASS alpha3: DE eligibility distinguishes candidate, unknown and excluded classes
+PASS alpha3: potential is a frozen alternative, never added to farm net
+PASS alpha3: material conversion removes source alternative and does not double-count
+PASS alpha3: external and unassigned stock never enters DE potential
+PASS alpha3: DE estimate snapshot avoids work in combat
+PASS alpha3: actual loot receipt saves one DE alternative and later receipts reuse it
+PASS alpha3: actual combat and excluded receipts do not create an alternative
+PASS alpha3: reference tooltip keeps values without provenance or invented sample interval
+PASS alpha3: portrait and link card reuse native frames in DE and EN
+PASS alpha3: About URLs copy exactly, without invoking external actions
+PASS alpha3: new pages and settings render with complete localization
+PASS alpha3: DE table dialog requires explicit import and explicit enable
+PASS alpha3: diagnostics identifies provider mode and local DE provenance policy
+PASS release1: version comes from TOC metadata, footer contains no development label
+PASS release1: bundled reference boundary 2/2/5-15
+PASS release1: bundled reference boundary 2/2/16-20
+PASS release1: bundled reference boundary 2/2/21-25
+PASS release1: bundled reference boundary 2/2/26-30
+PASS release1: bundled reference boundary 2/2/31-35
+PASS release1: bundled reference boundary 2/2/36-40
+PASS release1: bundled reference boundary 2/2/41-45
+PASS release1: bundled reference boundary 2/2/46-50
+PASS release1: bundled reference boundary 2/2/51-55
+PASS release1: bundled reference boundary 2/2/56-60
+PASS release1: bundled reference boundary 2/2/61-99
+PASS release1: bundled reference boundary 2/3/16-20
+PASS release1: bundled reference boundary 2/3/21-25
+PASS release1: bundled reference boundary 2/3/26-30
+PASS release1: bundled reference boundary 2/3/31-35
+PASS release1: bundled reference boundary 2/3/36-40
+PASS release1: bundled reference boundary 2/3/41-45
+PASS release1: bundled reference boundary 2/3/46-50
+PASS release1: bundled reference boundary 2/3/51-55
+PASS release1: bundled reference boundary 2/3/56-60
+PASS release1: bundled reference boundary 2/3/61-99
+PASS release1: bundled reference boundary 2/4/40-45
+PASS release1: bundled reference boundary 2/4/46-50
+PASS release1: bundled reference boundary 2/4/51-55
+PASS release1: bundled reference boundary 2/4/56-60
+PASS release1: bundled reference boundary 2/4/61-99
+PASS release1: bundled reference boundary 4/2/5-15
+PASS release1: bundled reference boundary 4/2/16-20
+PASS release1: bundled reference boundary 4/2/21-25
+PASS release1: bundled reference boundary 4/2/26-30
+PASS release1: bundled reference boundary 4/2/31-35
+PASS release1: bundled reference boundary 4/2/36-40
+PASS release1: bundled reference boundary 4/2/41-45
+PASS release1: bundled reference boundary 4/2/46-50
+PASS release1: bundled reference boundary 4/2/51-55
+PASS release1: bundled reference boundary 4/2/56-60
+PASS release1: bundled reference boundary 4/2/61-99
+PASS release1: bundled reference boundary 4/3/16-20
+PASS release1: bundled reference boundary 4/3/21-25
+PASS release1: bundled reference boundary 4/3/26-30
+PASS release1: bundled reference boundary 4/3/31-35
+PASS release1: bundled reference boundary 4/3/36-40
+PASS release1: bundled reference boundary 4/3/41-45
+PASS release1: bundled reference boundary 4/3/46-50
+PASS release1: bundled reference boundary 4/3/51-55
+PASS release1: bundled reference boundary 4/3/56-60
+PASS release1: bundled reference boundary 4/3/61-99
+PASS release1: bundled reference boundary 4/4/40-45
+PASS release1: bundled reference boundary 4/4/46-50
+PASS release1: bundled reference boundary 4/4/51-55
+PASS release1: bundled reference boundary 4/4/56-60
+PASS release1: bundled reference boundary 4/4/61-99
+PASS release1: bundled reference needs no import, addon or recorded outcome
+PASS release1: reported Forever weapon exception uses Greater Magic essence at 21-30
+PASS release1: known non-DE and special loot items never receive regular predictions
+PASS release1: unsupported low rare and unknown metadata remain unknown
+PASS release1: current observations override bundled reference
+PASS release1: DE expectation uses all material prices and midpoint quantity once
+PASS release1: recommendation compares alternatives without adding them
+PASS release1: soulbound stock and consumption use vendor, retaining original quote
+PASS release1: binding follows public bag facts and mixed variants stay conservative
+PASS release1: loot rows hide exhausted stock without deleting historical receipts
+PASS release1: unknown item value is distinct from a genuinely known zero
+PASS release1: automatic DE tooltip shows materials without extended mode
+PASS release1: tooltip deduplicates rebuild callbacks and hooks only once per frame
+PASS release1: one-second tooltip cache bounds repeated quote work and expires
+PASS release1: optional provider prices update on new reads without rescanning
+PASS release1: stale and unknown-age prices are explicitly different
+PASS release1: same names and equal damage do not merge unrelated effects
+PASS release1: native absorb revisions replace values rather than doubling them
+PASS release1: genuine meter gaps get readable explanations and remain partial
+PASS release1: original-avatar card fits normal and minimum native viewport with wrapping
+PASS release1: optional support URL copies exactly without browser action
+PASS release1: expert DE tools are optional, not required for normal tooltip data
+PASS release1: async localized material load requests once and rebuilds on its event
+PASS release1: additional foreign tooltip lines do not duplicate this addon
+PASS release1: a soulbound pickup item never gains an AH value from an unbound context
+PASS release1: equipped bindings are indexed once instead of rescanned for every lot
+PASS release1: late item-cache events do not rewrite a stopped run
+PASS compact: old saved detail switches do not expand default tooltip
+PASS compact: prices are per item, not silently multiplied by stack size
+PASS compact: coin symbols work without a native coin formatting function
+PASS compact: zero coin denominations are omitted
+PASS compact: known zero remains different from unknown or invalid money
+PASS compact: DE materials stay visible without expected value or recommendation rows
+PASS compact: disabling materials hides the entire DE block in normal mode
+PASS compact: explicit detail mode still supports stack totals and source data
+PASS compact: detail preference roundtrips without changing provider or history
+PASS compact: DE and EN labels are brief and settings render in both modes
+PASS source notes: deDE deBuiltin details=false stays out of item tooltip
+PASS source notes: deDE deBuiltin details=true stays out of item tooltip
+PASS source notes: deDE deObserved details=false stays out of item tooltip
+PASS source notes: deDE deObserved details=true stays out of item tooltip
+PASS source notes: deDE deReference details=false stays out of item tooltip
+PASS source notes: deDE deReference details=true stays out of item tooltip
+PASS source notes: deDE data basis and caveat remain visible in DE tab
+PASS source notes: enUS deBuiltin details=false stays out of item tooltip
+PASS source notes: enUS deBuiltin details=true stays out of item tooltip
+PASS source notes: enUS deObserved details=false stays out of item tooltip
+PASS source notes: enUS deObserved details=true stays out of item tooltip
+PASS source notes: enUS deReference details=false stays out of item tooltip
+PASS source notes: enUS deReference details=true stays out of item tooltip
+PASS source notes: enUS data basis and caveat remain visible in DE tab
+RESULT 544 passed; 0 failed; Lua Lua 5.1; MOCKS ONLY
