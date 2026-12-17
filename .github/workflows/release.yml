@@ -37,13 +37,17 @@ jobs:
         run: python3 tools/package.py
       - name: Test actual install archive under both interpreters
         run: python3 tools/check_install.py /usr/bin/lua5.1
+      - name: Stage validated release assets
+        run: |
+          mkdir -p dist
+          cp ../deliverables/JustOneFarm-v1.0.2.zip ../deliverables/JustOneFarm-v1.0.2.zip.sha256 dist/
       - name: Upload install ZIP and checksum
         uses: actions/upload-artifact@v4
         with:
           name: JustOneFarm-v1.0.2
           path: |
-            ../deliverables/JustOneFarm-v1.0.2.zip
-            ../deliverables/JustOneFarm-v1.0.2.zip.sha256
+            dist/JustOneFarm-v1.0.2.zip
+            dist/JustOneFarm-v1.0.2.zip.sha256
           if-no-files-found: error
 
   initial-release:
